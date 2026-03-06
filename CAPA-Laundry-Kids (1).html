@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFFICIAL LAUNDRY NOTICE 🧺</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD60A;
+    --orange: #FF6B35;
+    --pink: #FF4D8D;
+    --purple: #7B2FBE;
+    --blue: #0096FF;
+    --green: #00C853;
+    --dark: #1A0A2E;
+    --light: #FFF8F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* Animated starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(123,47,190,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,150,255,0.2) 0%, transparent 50%),
+      var(--dark);
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.5); }
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes dropIn {
+    from { transform: translateY(-80px) rotate(-5deg); opacity: 0; }
+    to { transform: translateY(0) rotate(0deg); opacity: 1; }
+  }
+
+  .caution-tape {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow) 0px, var(--yellow) 20px,
+      var(--dark) 20px, var(--dark) 40px
+    );
+    padding: 12px 20px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--dark);
+    letter-spacing: 4px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+    text-shadow: none;
+  }
+
+  .title-box {
+    background: linear-gradient(135deg, #FF4D8D, #FF6B35, #FFD60A);
+    padding: 30px 20px 20px;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 12px 40px rgba(255,77,141,0.5), 0 0 0 4px var(--yellow);
+  }
+
+  .stamp {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--yellow);
+    font-family: 'Fredoka One', cursive;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border: 2px solid var(--yellow);
+  }
+
+  .main-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(36px, 8vw, 72px);
+    color: white;
+    text-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--dark);
+    background: var(--yellow);
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .meta-badge {
+    background: rgba(0,0,0,0.3);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--light);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    animation: slideUp 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    border: 3px solid transparent;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; border-color: var(--pink); }
+  .card:nth-child(2) { animation-delay: 0.2s; border-color: var(--orange); }
+  .card:nth-child(3) { animation-delay: 0.3s; border-color: var(--purple); }
+  .card:nth-child(4) { animation-delay: 0.4s; border-color: var(--blue); }
+  .card:nth-child(5) { animation-delay: 0.5s; border-color: var(--green); }
+  .card:nth-child(6) { animation-delay: 0.6s; border-color: var(--yellow); }
+
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 3px dashed currentColor;
+  }
+
+  .card-icon {
+    font-size: 42px;
+    flex-shrink: 0;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+  }
+
+  .card-subtitle {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Section colors */
+  .section-pink .card-header { color: var(--pink); }
+  .section-orange .card-header { color: var(--orange); }
+  .section-purple .card-header { color: var(--purple); }
+  .section-blue .card-header { color: var(--blue); }
+  .section-green .card-header { color: var(--green); }
+
+  /* EVIDENCE TABLE */
+  .evidence-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+  }
+
+  .evidence-table th {
+    background: var(--pink);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  .evidence-table th:first-child { border-radius: 10px 0 0 10px; }
+  .evidence-table th:last-child { border-radius: 0 10px 10px 0; }
+
+  .evidence-table td {
+    background: white;
+    padding: 10px 14px;
+    font-size: 15px;
+    border-top: 2px solid #f0e0ec;
+    border-bottom: 2px solid #f0e0ec;
+  }
+
+  .evidence-table td:first-child { border-left: 2px solid #f0e0ec; border-radius: 10px 0 0 10px; }
+  .evidence-table td:last-child { border-right: 2px solid #f0e0ec; border-radius: 0 10px 10px 0; }
+
+  /* ROOT CAUSE BOXES */
+  .cause-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .cause-box {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border-left: 5px solid var(--orange);
+    box-shadow: 3px 3px 0 rgba(255,107,53,0.2);
+  }
+
+  .cause-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 17px;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .cause-desc {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #444;
+  }
+
+  .cause-slang {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--purple);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* ACTION ITEMS */
+  .action-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.07);
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .action-item:hover {
+    transform: translateX(4px);
+    border-color: var(--purple);
+  }
+
+  .action-num {
+    background: var(--purple);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .action-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .action-joke {
+    font-size: 12px;
+    font-weight: 600;
+    color: #999;
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  /* REWARDS TABLE */
+  .reward-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .reward-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    border: 3px solid var(--green);
+    box-shadow: 4px 4px 0 rgba(0,200,83,0.2);
+    transition: transform 0.2s;
+  }
+
+  .reward-card:hover { transform: scale(1.04) rotate(1deg); }
+
+  .reward-emoji { font-size: 38px; display: block; margin-bottom: 8px; }
+
+  .reward-days {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--green);
+  }
+
+  .reward-prize {
+    font-size: 14px;
+    font-weight: 800;
+    color: #333;
+    margin-top: 4px;
+  }
+
+  /* CONSEQUENCES */
+  .consequence-box {
+    background: linear-gradient(135deg, #fff0f0, #ffe0e0);
+    border: 3px solid #ff4444;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .consequence-icon { font-size: 40px; flex-shrink: 0; }
+
+  .consequence-text {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .consequence-text strong { color: #cc0000; }
+
+  /* SIGMA METER */
+  .sigma-box {
+    background: linear-gradient(135deg, #1a0a2e, #2d1b69);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    border: 3px solid var(--yellow);
+    animation: glowPulse 2s infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,214,10,0.3); }
+    50% { box-shadow: 0 0 40px rgba(255,214,10,0.7); }
+  }
+
+  .sigma-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    color: var(--yellow);
+    margin-bottom: 14px;
+  }
+
+  .sigma-levels {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .sigma-level {
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 16px;
+    border: 2px solid;
+    transition: transform 0.2s;
+  }
+
+  .sigma-level:hover { transform: scale(1.1); }
+
+  .sigma-level.npc { background: #333; color: #888; border-color: #555; }
+  .sigma-level.mid { background: #1a3a1a; color: #4a9a4a; border-color: #3a7a3a; }
+  .sigma-level.based { background: #1a1a3a; color: #6a6aff; border-color: #4a4aaa; }
+  .sigma-level.sigma { background: #3a2a00; color: var(--yellow); border-color: var(--yellow); }
+  .sigma-level.goat { background: linear-gradient(135deg, #3a0a1a, #0a1a3a); color: white; border-color: var(--pink); }
+
+  .sigma-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* SIGN OFF */
+  .signoff-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .signoff-box {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border: 3px dashed var(--yellow);
+    text-align: center;
+  }
+
+  .signoff-emoji { font-size: 32px; }
+
+  .signoff-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 18px;
+    color: var(--dark);
+    margin: 8px 0 4px;
+  }
+
+  .signoff-line {
+    border: none;
+    border-top: 2px dashed #ccc;
+    margin: 12px 0 4px;
+  }
+
+  .signoff-name {
+    font-size: 12px;
+    color: #999;
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* FLOATING EMOJIS */
+  .floater {
+    position: fixed;
+    font-size: 28px;
+    animation: float var(--dur, 8s) linear infinite;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    to { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  .alert-banner {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    animation: wiggle 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes wiggle {
+    from { transform: rotate(-0.5deg); }
+    to { transform: rotate(0.5deg); }
+  }
+
+  @media print {
+    body { background: white; }
+    body::before { display: none; }
+    .floater, .stars { display: none; }
+    .sigma-box { background: #f0e0ff !important; }
+    .page { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating laundry emojis -->
+<div class="floater" style="left:5%; --dur:9s; animation-delay:0s;">🧦</div>
+<div class="floater" style="left:15%; --dur:12s; animation-delay:2s;">👕</div>
+<div class="floater" style="left:78%; --dur:7s; animation-delay:4s;">👖</div>
+<div class="floater" style="left:88%; --dur:11s; animation-delay:1s;">🧢</div>
+<div class="floater" style="left:42%; --dur:14s; animation-delay:6s;">🧺</div>
+<div class="floater" style="left:60%; --dur:10s; animation-delay:3s;">👚</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="caution-tape">⚠️ OFFICIAL HOUSEHOLD DOCUMENT — DO NOT IGNORE ⚠️</div>
+    <div class="title-box">
+      <div class="stamp">📋 CAPA-HH-2026-001 • CLASSIFIED: KIDS EYES ONLY</div>
+      <div class="main-title">🚨 THE GREAT<br>LAUNDRY SITUATION 🧺</div>
+      <div class="subtitle">fr fr this is NOT lowkey 💀</div>
+      <div class="meta-row">
+        <span class="meta-badge">📅 March 2026</span>
+        <span class="meta-badge">🏠 Household Management Dept.</span>
+        <span class="meta-badge">🚨 Priority: NO CAP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner">
+    ⚡ ATTENTION: THE LAUNDRY BASKET HAS BEEN LONELY. THIS STOPS TODAY. ⚡
+  </div>
+
+  <!-- SIGMA METER -->
+  <div class="sigma-box">
+    <div class="sigma-title">⚡ THE LAUNDRY SIGMA SCALE ⚡</div>
+    <div class="sigma-levels">
+      <div class="sigma-level npc">😶 NPC<br><small>Drops clothes<br>on the floor</small></div>
+      <div class="sigma-level mid">😐 Mid<br><small>Sometimes uses<br>the basket</small></div>
+      <div class="sigma-level based">😎 Based<br><small>Usually hits<br>the basket</small></div>
+      <div class="sigma-level sigma">⚡ Sigma<br><small>Always baskets<br>their laundry</small></div>
+      <div class="sigma-level goat">🐐 GOAT<br><small>Sorts by color<br>AND fabric</small></div>
+    </div>
+    <div class="sigma-desc">Where are you on this scale rn? Be honest. 👀</div>
+  </div>
+
+  <!-- SECTION 1: THE PROBLEM -->
+  <div class="card section-pink">
+    <div class="card-header">
+      <div class="card-icon" style="animation-delay:0s">🚨</div>
+      <div>
+        <div class="card-subtitle">Section 1 • The Evidence Board</div>
+        <div class="card-title" style="color:var(--pink)">THE SITUATION (it's giving chaos)</div>
+      </div>
+    </div>
+    <p style="font-size:15px;font-weight:700;color:#444;margin-bottom:16px;line-height:1.6;">
+      Yo. We need to talk. Clothes have been spotted — and documented — in places that are
+      <em>objectively not the laundry basket.</em> This is not giving sigma. This is not it, chief.
+      The laundry basket (a device specifically built for one job) is being ignored like it's an ad before a YouTube video. 💀
+    </p>
+    <table class="evidence-table">
+      <tr>
+        <th>📍 Crime Scene</th>
+        <th>🧥 Item Found</th>
+        <th>😤 Vibe</th>
+      </tr>
+      <tr>
+        <td>Bedroom floor (again)</td>
+        <td>Socks, shirts, mystery items</td>
+        <td>Not it 💀</td>
+      </tr>
+      <tr>
+        <td>Bathroom floor</td>
+        <td>Pajamas, underwear</td>
+        <td>Bruh 😑</td>
+      </tr>
+      <tr>
+        <td>The hallway</td>
+        <td>Random sock, lone shoe?</td>
+        <td>How??? 🤔</td>
+      </tr>
+      <tr>
+        <td>Living room couch</td>
+        <td>Hoodie, shirt</td>
+        <td>No cap, unhinged 😭</td>
+      </tr>
+      <tr>
+        <td>Under the bed</td>
+        <td>Items from last season</td>
+        <td>Bro what 💀💀</td>
+      </tr>
+    </table>
+    <p style="font-size:13px;font-weight:700;color:#888;margin-top:14px;font-style:italic;">
+      * The laundry basket, meanwhile, was found nearly empty. It had nothing to say. It was simply disappointed. 😔
+    </p>
+  </div>
+
+  <!-- SECTION 2: ROOT CAUSE -->
+  <div class="card section-orange">
+    <div class="card-header">
+      <div class="card-icon" style="animation-delay:0.3s">🔍</div>
+      <div>
+        <div class="card-subtitle">Section 2 • Big Brain Analysis</div>
+        <div class="card-title" style="color:var(--orange)">WHY IS THIS HAPPENING?? (root cause)</div>
+      </div>
+    </div>
+    <p style="font-size:15px;font-weight:700;color:#444;margin-bottom:16px;">
+      After extensive investigation (aka parents watching in disbelief), scientists have identified these root causes:
+    </p>
+    <div class="cause-grid">
+      <div class="cause-box">
+        <div class="cause-title">🧠 The Forget</div>
+        <div class="cause-desc">Brain got so cooked from school/games/vibing that the basket memory was temporarily deleted.</div>
+        <div class="cause-slang">skill issue, lowkey</div>
+      </div>
+      <div class="cause-box">
+        <div class="cause-title">😴 The Lazy</div>
+        <div class="cause-desc">The basket is literally 3 steps away but it was giving "too much effort energy" in that moment.</div>
+        <div class="cause-slang">not very sigma of you ngl</div>
+      </div>
+      <div class="cause-box">
+        <div class="cause-title">🎮 The Distracted</div>
+        <div class="cause-desc">Was mid-undress when a video/game/song hit different and clothes just... landed where they landed.</div>
+        <div class="cause-slang">fr fr caught in 4K</div>
+      </div>
+      <div class="cause-box">
+        <div class="cause-title">🤷 The "Someone Else Will"</div>
+        <div class="cause-desc">Thought a house elf would handle it. Spoiler: no house elves here. (We checked.)</div>
+        <div class="cause-slang">that ain't real bro 💀</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CORRECTIVE ACTIONS -->
+  <div class="card section-purple">
+    <div class="card-header">
+      <div class="card-icon" style="animation-delay:0.5s">⚡</div>
+      <div>
+        <div class="card-subtitle">Section 3 • The Fix (starting NOW)</div>
+        <div class="card-title" style="color:var(--purple)">WHAT WE'RE DOING ABOUT IT</div>
+      </div>
+    </div>
+    <ul class="action-list">
+      <li class="action-item">
+        <div class="action-num">1</div>
+        <div>
+          <div class="action-text">🧺 The basket gets moved to where you actually take your clothes off. Right there. No excuses, no travels required, no speedrun needed.</div>
+          <div class="action-joke">The basket is now entering your main character arc. Respect it.</div>
+        </div>
+      </li>
+      <li class="action-item">
+        <div class="action-num">2</div>
+        <div>
+          <div class="action-text">👀 A family meeting has been called. Attendance is mandatory. Snacks may be involved (results not guaranteed).</div>
+          <div class="action-joke">No, you cannot send a representative. You ARE the representative.</div>
+        </div>
+      </li>
+      <li class="action-item">
+        <div class="action-num">3</div>
+        <div>
+          <div class="action-text">📋 The "Nightly Basket Check" is now a thing. Before bed = quick look around your room, clothes go in basket. Takes 11 seconds. We timed it.</div>
+          <div class="action-joke">11 seconds. That's less than a TikTok. You got this fr fr.</div>
+        </div>
+      </li>
+      <li class="action-item">
+        <div class="action-num">4</div>
+        <div>
+          <div class="action-text">🧹 All scattered laundry currently in the house gets collected WITH YOUR HELP. This is a team reset. One time. Fresh start. New chapter. Redemption arc activated.</div>
+          <div class="action-joke">We're not mad. We're just... reorganizing the situation. 😤</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4: REWARDS -->
+  <div class="card section-green">
+    <div class="card-header">
+      <div class="card-icon" style="animation-delay:0.8s">🏆</div>
+      <div>
+        <div class="card-subtitle">Section 4 • The W's (if you comply, bestie)</div>
+        <div class="card-title" style="color:var(--green)">THE REWARD MENU 🎉</div>
+      </div>
+    </div>
+    <p style="font-size:15px;font-weight:700;color:#444;margin-bottom:16px;">
+      No cap, there are actual rewards for staying on top of this. It's giving opportunity. 🤝
+    </p>
+    <div class="reward-grid">
+      <div class="reward-card">
+        <span class="reward-emoji">⭐</span>
+        <div class="reward-days">3 Days Straight</div>
+        <div class="reward-prize">Choose tonight's dinner or movie</div>
+      </div>
+      <div class="reward-card">
+        <span class="reward-emoji">🔥</span>
+        <div class="reward-days">7 Day Streak</div>
+        <div class="reward-prize">Extra screen time or special treat</div>
+      </div>
+      <div class="reward-card">
+        <span class="reward-emoji">💎</span>
+        <div class="reward-days">30 Day Legend</div>
+        <div class="reward-prize">BIG reward — to be negotiated</div>
+      </div>
+      <div class="reward-card">
+        <span class="reward-emoji">🐐</span>
+        <div class="reward-days">GOAT Status</div>
+        <div class="reward-prize">Bragging rights FOREVER + special treat</div>
+      </div>
+    </div>
+    <p style="font-size:13px;font-weight:700;color:#666;margin-top:14px;text-align:center;">
+      📊 Tracked on the kitchen scoreboard. Everyone can see it. The competition is REAL. 👀
+    </p>
+  </div>
+
+  <!-- SECTION 5: CONSEQUENCES -->
+  <div class="card" style="border-color:#ff4444;">
+    <div class="card-header">
+      <div class="card-icon" style="animation-delay:1s">💀</div>
+      <div>
+        <div class="card-subtitle">Section 5 • The L's (if you don't comply)</div>
+        <div class="card-title" style="color:#cc0000;">THE CONSEQUENCES (bruh moment incoming)</div>
+      </div>
+    </div>
+    <div class="consequence-box">
+      <div class="consequence-icon">😤</div>
+      <div class="consequence-text">
+        <strong>RULE #1:</strong> If your clothes are NOT in the basket, they do NOT get washed. Period. You will simply run out of clean clothes and that is a you problem, bestie. We don't make the rules. (Okay we do, but that's not the point.)<br><br>
+        <strong>RULE #2:</strong> Clothes found chilling on the floor after the nightly check = loss of next day screen time. No negotiations. No appeals. L + ratio + should've used the basket.<br><br>
+        <strong>RULE #3:</strong> Three strikes in a week = you do the entire family's laundry folding that weekend. Yes, everyone's. Including the boring stuff. Touch grass. Touch laundry. Same energy.<br><br>
+        <em style="color:#888;">P.S. The basket is not asking much. The basket just wants to feel loved. 🧺💔</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SIGN OFF -->
+  <div class="card" style="border-color:var(--yellow);">
+    <div class="card-header">
+      <div class="card-icon" style="animation-delay:1.2s">✍️</div>
+      <div>
+        <div class="card-subtitle">Section 6 • Make It Official</div>
+        <div class="card-title" style="color:#b38600;">SIGN HERE (this is legally binding*)</div>
+      </div>
+    </div>
+    <p style="font-size:14px;font-weight:700;color:#666;margin-bottom:20px;">
+      By signing below, you acknowledge that you have read this document, you understand the vibes,
+      you respect the basket, and you are choosing to enter your Sigma Arc. ✍️
+    </p>
+    <div class="signoff-grid">
+      <div class="signoff-box">
+        <div class="signoff-emoji">👨‍👩‍👦 (or 👨 or 👩)</div>
+        <div class="signoff-label">Parent / Guardian</div>
+        <div class="signoff-label" style="font-size:13px;color:#888;">aka The One Who Does The Washing</div>
+        <hr class="signoff-line">
+        <div class="signoff-name">Signature: _________________________</div>
+      </div>
+      <div class="signoff-box">
+        <div class="signoff-emoji">🧒</div>
+        <div class="signoff-label">Child #1</div>
+        <div class="signoff-label" style="font-size:13px;color:#888;">future Sigma laundry legend</div>
+        <hr class="signoff-line">
+        <div class="signoff-name">Signature: _________________________</div>
+      </div>
+      <div class="signoff-box">
+        <div class="signoff-emoji">🧒</div>
+        <div class="signoff-label">Child #2</div>
+        <div class="signoff-label" style="font-size:13px;color:#888;">also a future legend, no cap</div>
+        <hr class="signoff-line">
+        <div class="signoff-name">Signature: _________________________</div>
+      </div>
+      <div class="signoff-box">
+        <div class="signoff-emoji">🧺</div>
+        <div class="signoff-label">The Laundry Basket</div>
+        <div class="signoff-label" style="font-size:13px;color:#888;">witness to this whole situation</div>
+        <hr class="signoff-line">
+        <div class="signoff-name">Signature: _____ 🧺 _____</div>
+      </div>
+    </div>
+    <p style="font-size:11px;font-weight:600;color:#aaa;margin-top:16px;text-align:center;font-style:italic;">
+      *not actually legally binding but the consequences are very real. trust. 💀
+    </p>
+  </div>
+
+</div>
+
+<div class="footer">
+  CAPA-HH-2026-001 • Household Management Dept. • "We are so back (once the laundry situation is resolved)"
+</div>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      width: ${size}px;
+      height: ${size}px;
+      --dur: ${Math.random() * 3 + 2}s;
+      animation-delay: ${Math.random() * 3}s;
+    `;
+    starsEl.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
